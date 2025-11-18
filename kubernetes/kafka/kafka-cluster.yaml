@@ -1,0 +1,107 @@
+# Note: This requires Strimzi Kafka Operator to be installed first
+# Install with: kubectl create -f 'https://strimzi.io/install/latest?namespace=pravi-pipeline'
+apiVersion: kafka.strimzi.io/v1beta2
+kind: Kafka
+metadata:
+  name: pravi-kafka
+  namespace: pravi-pipeline
+spec:
+  kafka:
+    version: 3.6.0
+    replicas: 3
+    listeners:
+      - name: plain
+        port: 9092
+        type: internal
+        tls: false
+      - name: tls
+        port: 9093
+        type: internal
+        tls: true
+      - name: external
+        port: 9094
+        type: loadbalancer
+        tls: false
+    config:
+      offsets.topic.replication.factor: 3
+      transaction.state.log.replication.factor: 3
+      transaction.state.log.min.isr: 2
+      default.replication.factor: 3
+      min.insync.replicas: 2
+      inter.broker.protocol.version: "3.6"
+      auto.create.topics.enable: true
+      log.retention.hours: 168
+    storage:
+      type: jbod
+      volumes:
+      - id: 0
+        type: persistent-claim
+        size: 100Gi
+        deleteClaim: false
+    resources:
+      requests:
+        memory: 2Gi
+        cpu: "1"
+      limits:
+        memory: 4Gi
+        cpu: "2"
+  zookeeper:
+    replicas: 3
+    storage:
+      type: persistent-claim
+      size: 10Gi
+      deleteClaim: false
+    resources:
+      requests:
+        memory: 1Gi
+        cpu: "500m"
+      limits:
+        memory: 2Gi
+        cpu: "1"
+  entityOperator:
+    topicOperator:
+      resources:
+        requests:
+          memory: 512Mi
+          cpu: "200m"
+        limits:
+          memory: 512Mi
+          cpu: "500m"
+    userOperator:
+      resources:
+        requests:
+          memory: 512Mi
+          cpu: "200m"
+        limits:
+          memory: 512Mi
+          cpu: "500m"
+---
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: pravi-events
+  namespace: pravi-pipeline
+  labels:
+    strimzi.io/cluster: pravi-kafka
+spec:
+  partitions: 10
+  replicas: 3
+  config:
+    retention.ms: 604800000  # 7 days
+    segment.bytes: 1073741824
+    compression.type: producer
+---
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: pravi-processed
+  namespace: pravi-pipeline
+  labels:
+    strimzi.io/cluster: pravi-kafka
+spec:
+  partitions: 10
+  replicas: 3
+  config:
+    retention.ms: 604800000
+    segment.bytes: 1073741824
+    compression.type: producer

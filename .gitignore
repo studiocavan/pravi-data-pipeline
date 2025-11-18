@@ -1,0 +1,106 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+target/
+build/
+out/
+dist/
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# SBT
+project/target/
+project/project/
+.bsp/
+
+# Scala
+*.sc
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.env
+docker-compose.override.yml
+
+# Kubernetes
+kubeconfig
+*.kubeconfig
+
+# Secrets
+secrets/
+*.key
+*.pem
+*.crt
+credentials.json
+*.credentials
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Test results
+test-output/
+test-results/
+
+# Coverage
+coverage/
+.coverage
+htmlcov/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+
+# Node (for any frontend tooling)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Terraform (if added later)
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Data files
+*.parquet
+*.avro
+*.csv
+data/
+
+# Keep example data
+!examples/data/

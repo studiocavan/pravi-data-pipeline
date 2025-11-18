@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pravi-pipeline
+  labels:
+    name: pravi-pipeline
+    environment: production
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pravi-dev
+  labels:
+    name: pravi-dev
+    environment: development
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pravi-monitoring
+  labels:
+    name: pravi-monitoring
+    environment: production
